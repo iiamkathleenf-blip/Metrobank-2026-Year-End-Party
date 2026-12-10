@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metrobank 2026 — Find Your Seat</title>
+<style>
+:root { color-scheme: light; --navy:#17365d; --ink:#243247; --muted:#65758b; --line:#dce4ee; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Arial, sans-serif; background:#f3f6fa; color:var(--ink); }
+main { max-width:620px; margin:0 auto; padding:28px 18px 48px; }
+header { text-align:center; padding:28px 18px; background:var(--navy); color:white; border-radius:18px; }
+header h1 { margin:0 0 8px; font-size:25px; letter-spacing:.04em; }
+header p { margin:0; opacity:.9; }
+.panel { margin-top:18px; background:white; border:1px solid var(--line); border-radius:16px; padding:20px; box-shadow:0 5px 20px #17365d0c; }
+label { display:block; font-weight:700; margin-bottom:9px; }
+input { width:100%; padding:15px 14px; border:1px solid #bdcad9; border-radius:10px; font-size:17px; outline-color:var(--navy); }
+.hint { color:var(--muted); font-size:13px; margin:9px 0 0; }
+#results { margin-top:14px; }
+.result { border:1px solid var(--line); border-radius:12px; padding:15px; margin-top:10px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.name { font-weight:700; }
+.seat { background:#eaf0f8; color:var(--navy); font-weight:700; border-radius:999px; padding:8px 12px; white-space:nowrap; }
+.empty { color:var(--muted); text-align:center; padding:18px 4px; }
+footer { text-align:center; color:var(--muted); font-size:12px; margin-top:18px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>METROBANK 2026</h1>
+<p>You are in good hands! · Please find your seat</p>
+</header>
+<section class="panel">
+<label for="search">Search your name</label>
+<input id="search" type="search" placeholder="Type your first or last name…" autocomplete="off" autofocus>
+<p class="hint">Enter at least 2 letters. Your assigned table will appear below.</p>
+<div id="results" aria-live="polite"><div class="empty">Start typing to find your seat.</div></div>
+</section>
+<footer>Metrobank 2026 Seating List</footer>
+</main>
+<script>
+const guests = [{"name": "Jay Ajos", "table": "VIP"}, {"name": "Rosselle Villa", "table": "VIP"}, {"name": "Hrothgar Panogan", "table": "VIP"}, {"name": "Audrey Pagatpat", "table": "VIP"}, {"name": "Sonia Grace Manatad", "table": "VIP"}, {"name": "Rey Morabe", "table": "VIP"}, {"name": "Stephen Chua", "table": "VIP"}, {"name": "Enrique Machado Jr.", "table": "VIP"}, {"name": "Munique Codilla", "table": "VIP"}, {"name": "Jerra May Rizon", "table": "VIP"}, {"name": "Claire Deiparine", "table": "VIP"}, {"name": "Axel Desoloc", "table": "VIP"}, {"name": "Irene Yap", "table": "VIP"}, {"name": "Michelle Del Castillo", "table": "VIP"}, {"name": "Christia Ortega", "table": "VIP"}, {"name": "Ivanka Caracut", "table": "VIP"}, {"name": "Naneth Estomago", "table": "VIP"}, {"name": "Bradley Noblefranca", "table": "Table 1"}, {"name": "Eloisa Orimaco", "table": "Table 1"}, {"name": "Ma. Theresa Purificacion", "table": "Table 1"}, {"name": "Luisa Jeyashankar", "table": "Table 1"}, {"name": "Julia Laspiñas", "table": "Table 1"}, {"name": "Angelica Demillo", "table": "Table 1"}, {"name": "Razel Dacut", "table": "Table 1"}, {"name": "Rona Villaver", "table": "Table 1"}, {"name": "Anton Abella", "table": "Table 1"}, {"name": "Kesha Laurel", "table": "Table 2"}, {"name": "Arriell Pasion", "table": "Table 2"}, {"name": "Patricia Masong", "table": "Table 2"}, {"name": "Mary Joy Baco", "table": "Table 2"}, {"name": "Luzirine Napari", "table": "Table 2"}, {"name": "Laigea Kilaton", "table": "Table 2"}, {"name": "Jade Baconcon", "table": "Table 2"}, {"name": "Rj Manlapaz", "table": "Table 2"}, {"name": "Karel Villahermosa", "table": "Table 2"}, {"name": "Sandy Fat", "table": "Table 3"}, {"name": "April Dosdos", "table": "Table 3"}, {"name": "Venice Alasagas", "table": "Table 3"}, {"name": "Chrystele Suarez", "table": "Table 3"}, {"name": "Chanel Mendoza", "table": "Table 3"}, {"name": "Jersey Mamalias", "table": "Table 3"}, {"name": "Sofia Bonosog", "table": "Table 3"}, {"name": "Rhea Torceno", "table": "Table 3"}, {"name": "Analou Domen", "table": "Table 4"}, {"name": "May Ann Dela Cerna", "table": "Table 4"}, {"name": "Julya Senados", "table": "Table 4"}, {"name": "Leslie Lima-Lima", "table": "Table 4"}, {"name": "Jane Mar Betonta", "table": "Table 4"}, {"name": "Keziah Mañus", "table": "Table 4"}, {"name": "Kathleen Flores", "table": "Table 4"}, {"name": "Ria Pacot", "table": "Table 4"}, {"name": "Luke Jason", "table": "Table 4"}, {"name": "Kim Dolloso", "table": "Table 5"}, {"name": "Vj Dabatos", "table": "Table 5"}, {"name": "Mico Purificacion", "table": "Table 5"}, {"name": "Alliyah Omalza", "table": "Table 5"}, {"name": "Gleycee Alasagas", "table": "Table 5"}, {"name": "Joanna Vasquez", "table": "Table 5"}, {"name": "Carina Murillo", "table": "Table 5"}, {"name": "Jenny Malicay", "table": "Table 5"}, {"name": "Hanna Lucion", "table": "Table 6"}, {"name": "Mica Jao", "table": "Table 6"}, {"name": "Kieth Palban", "table": "Table 6"}, {"name": "Gerlyn Sarsonas", "table": "Table 6"}, {"name": "Dan Abocot", "table": "Table 6"}, {"name": "Katherine Ramirez", "table": "Table 6"}, {"name": "Rose Canoy", "table": "Table 6"}, {"name": "Jelibe Marañon", "table": "Table 6"}, {"name": "Gail Alolor", "table": "Table 6"}, {"name": "Kathreen Perez", "table": "Table 7"}, {"name": "Genelyn Yana", "table": "Table 7"}, {"name": "Krystal Lelis", "table": "Table 7"}, {"name": "Alezandra Lu", "table": "Table 7"}, {"name": "Jommel Poloyapo", "table": "Table 7"}, {"name": "Adrian Villanueva", "table": "Table 7"}, {"name": "Erwin Gabutan", "table": "Table 7"}, {"name": "Renato", "table": "Table 7"}];
+const input = document.getElementById('search');
+const results = document.getElementById('results');
+function search() {
+  const q = input.value.trim().toLocaleLowerCase();
+  if (q.length < 2) {
+    results.innerHTML = '<div class="empty">Enter at least 2 letters to search.</div>';
+    return;
+  }
+  const matches = guests.filter(g => g.name.toLocaleLowerCase().includes(q));
+  if (!matches.length) {
+    results.innerHTML = '<div class="empty">No matching name found. Check the spelling or try another part of your name.</div>';
+    return;
+  }
+  results.innerHTML = matches.map(g =>
+    `<div class="result"><span class="name">${g.name}</span><span class="seat">${g.table}</span></div>`
+  ).join('');
+}
+input.addEventListener('input', search);
+</script>
+</body>
+</html>
